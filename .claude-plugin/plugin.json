@@ -1,0 +1,6 @@
+{
+  "name": "casper-slides",
+  "version": "0.2.0",
+  "description": "Casper's personal Slidev brand: DESIGN.md, a Slidev theme with layouts and components, click-synced GSAP motion, Dutch copy linting with Vale, and screenshot/verify scripts.",
+  "author": { "name": "Casper Hildebrand" }
+}

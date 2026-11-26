@@ -1,0 +1,39 @@
+/* Casper brand tokens. Mirrors the YAML frontmatter of ../../DESIGN.md. */
+:root {
+  /* Colors */
+  --c-forest: #1E3A2B;
+  --c-forest-deep: #12261B;
+  --c-moss: #3F6A4B;
+  --c-sage: #B8CFB0;
+  --c-cream: #F5EFE0;
+  --c-ink: #1B1F1C;
+  --c-sunflower: #F2B705;
+
+  /* One family. Display sizes run narrower and heavier; the optical-size axis follows font-size. */
+  --f-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --f-width-display: 84%;
+  --f-width-text: 100%;
+
+  /* Type scale (px on the 960x540 canvas; 1px = 1pt on a 16:9 PowerPoint slide) */
+  --t-display: 76px;
+  --t-headline: 42px;
+  --t-heading: 26px;
+  --t-body-lg: 28px;
+  --t-body: 24px;
+  --t-caption: 18px;
+  --t-quote: 42px;
+  --t-data-number: 200px;
+  --t-data-label: 26px;
+
+  /* Radii */
+  --r-sm: 6px;
+  --r-leaf: 0 46% 0 46%;
+
+  /* Spacing */
+  --s-margin-x: 56px;
+  --s-margin-top: 48px;
+  --s-margin-bottom: 44px;
+  --s-gap: 40px;
+  --s-title-max: 820px;
+  --s-text-max: 680px;
+}

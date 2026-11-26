@@ -1,0 +1,245 @@
+/* Casper brand base styles. Tokens in tokens.css, rules in ../../DESIGN.md. */
+
+.slidev-layout {
+  position: relative;
+  height: 100%;
+  padding: var(--s-margin-top) var(--s-margin-x) var(--s-margin-bottom);
+  background: var(--c-cream);
+  color: var(--c-ink);
+  font-family: var(--f-sans);
+  font-size: var(--t-body);
+  font-stretch: var(--f-width-text);
+  font-optical-sizing: auto;
+  line-height: 1.35;
+}
+
+.slidev-layout.is-dark {
+  background: var(--c-forest);
+  color: var(--c-cream);
+}
+
+/* ---------- Type ---------- */
+
+.slidev-layout h1,
+.slidev-layout h2 {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-stretch: var(--f-width-display);
+  text-wrap: balance;
+  margin: 0;
+  color: inherit;
+}
+
+/* The headline is a sentence: the claim of the slide. */
+.slidev-layout h1 {
+  font-size: var(--t-headline);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  max-width: var(--s-title-max);
+}
+
+.slidev-layout.display-h1 h1 {
+  font-size: var(--t-display);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.slidev-layout h3 {
+  font-size: var(--t-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.slidev-layout p {
+  margin: 0 0 14px;
+  max-width: var(--s-text-max);
+  text-wrap: pretty;
+}
+
+.slidev-layout .lead {
+  font-size: var(--t-body-lg);
+  line-height: 1.3;
+}
+
+/* Sources and attributions only. This is the smallest text on any slide. */
+.slidev-layout .caption {
+  font-size: var(--t-caption);
+  line-height: 1.3;
+}
+
+.slidev-layout strong {
+  font-weight: 700;
+}
+
+/* Inline code: a tint of the text colour, so it works on both canvases. */
+.slidev-layout :not(pre) > code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  font-weight: 500;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: var(--r-sm);
+  padding: 0.08em 0.3em;
+}
+
+.muted {
+  color: var(--c-moss);
+}
+
+.is-dark .muted {
+  color: var(--c-sage);
+}
+
+/* ---------- Content area ---------- */
+
+/* Claim on top, evidence below: text next to a picture, a number or a contrast. */
+.cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-gap);
+  align-items: start;
+}
+
+/* ---------- Lists with leaf bullets ---------- */
+
+.slidev-layout ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.slidev-layout ul > li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 14px;
+  line-height: 1.25;
+}
+
+.slidev-layout ul > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.42em;
+  width: 13px;
+  height: 13px;
+  background: var(--c-moss);
+  border-radius: 0 50% 0 50%;
+}
+
+.is-dark ul > li::before {
+  background: var(--c-sage);
+}
+
+/* Before/after and do/don't. The cross side steps back; no second accent colour. */
+.slidev-layout ul > li.check::before,
+.slidev-layout ul > li.cross::before {
+  content: none;
+}
+
+li.check::after,
+li.cross::after {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+}
+
+li.check::after { content: '✓'; color: var(--c-forest); }
+li.cross::after { content: '✗'; color: var(--c-moss); }
+li.cross { color: var(--c-moss); }
+.is-dark li.check::after { color: var(--c-sunflower); }
+.is-dark li.cross,
+.is-dark li.cross::after { color: var(--c-sage); }
+
+/* ---------- Marker ---------- */
+
+.marker {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  color: var(--c-ink);
+  padding: 0 0.14em;
+  white-space: nowrap;
+}
+
+.marker::before {
+  content: '';
+  position: absolute;
+  inset: 0.1em -0.02em 0.04em;
+  background: var(--c-sunflower);
+  border-radius: var(--r-sm);
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+  z-index: -1;
+}
+
+.is-dark .marker {
+  color: var(--c-forest-deep);
+}
+
+/* ---------- Signature and page number ---------- */
+
+/* Who is talking: sprout + name, on the cover and the end slide only. */
+.signature {
+  position: absolute;
+  left: var(--s-margin-x);
+  bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-caption);
+  line-height: 1;
+}
+
+.signature .sprout {
+  color: var(--c-sunflower);
+}
+
+/* Off by default. Turn on with `pageNumber: true` when the audience needs to refer back. */
+.page-number {
+  position: absolute;
+  right: var(--s-margin-x);
+  bottom: 18px;
+  font-size: var(--t-caption);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-moss);
+}
+
+.is-dark .page-number {
+  color: var(--c-sage);
+}
+
+/* ---------- Motion ---------- */
+
+/* Elements a click timeline reveals start hidden, so nothing flashes before mount. */
+.m-hide {
+  visibility: hidden;
+}
+
+[data-motion] * {
+  transition: none !important;
+}
+
+/* ---------- Image split layouts ---------- */
+
+.slidev-layout.image-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.slidev-layout.image-split.image-left .image-split-text {
+  order: 2;
+}
+.slidev-layout.image-split.image-left {
+  grid-template-columns: 1fr 1.15fr;
+}
+.slidev-layout.image-split .image-split-img {
+  height: 420px;
+}
+.slidev-layout.image-split h1 {
+  margin-bottom: 20px;
+}

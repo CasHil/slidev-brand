@@ -1,0 +1,17 @@
+{
+  "name": "casper-deck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build",
+    "export": "slidev export",
+    "lint:copy": "__BRAND__/scripts/lint-copy.sh slides.md"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.1.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "1.65.0"
+  }
+}
