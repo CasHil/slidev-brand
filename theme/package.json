@@ -1,8 +1,8 @@
 {
   "name": "slidev-theme-casper",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Casper's personal Slidev theme: forest green, cream, one sunflower marker and one typeface. See ../DESIGN.md.",
+  "description": "Casper's personal Slidev theme: forest green, cream, one sunflower marker and one typeface (Museo Sans Rounded, self-hosted). See ../DESIGN.md.",
   "keywords": [
     "slidev-theme",
     "slidev"
@@ -11,7 +11,6 @@
     "slidev": ">=52.0.0"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "5.3.0",
     "gsap": "3.15.1"
   },
   "slidev": {
@@ -19,9 +18,8 @@
     "defaults": {
       "canvasWidth": 960,
       "aspectRatio": "16/9",
-      "transition": "fade",
       "fonts": {
-        "sans": "Bricolage Grotesque Variable",
+        "sans": "Museo Sans Rounded",
         "provider": "none"
       }
     }

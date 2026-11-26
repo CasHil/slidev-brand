@@ -8,8 +8,8 @@
   color: var(--c-ink);
   font-family: var(--f-sans);
   font-size: var(--t-body);
+  font-weight: 300;
   font-stretch: var(--f-width-text);
-  font-optical-sizing: auto;
   line-height: 1.35;
 }
 
@@ -40,7 +40,7 @@
 
 .slidev-layout.display-h1 h1 {
   font-size: var(--t-display);
-  font-weight: 800;
+  font-weight: 900;
   line-height: 0.98;
   letter-spacing: -0.02em;
 }

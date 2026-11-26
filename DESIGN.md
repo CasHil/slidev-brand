@@ -1,10 +1,10 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: Casper
 description: >-
   Personal visual identity of Casper Hildebrand. "Van zaadje tot oogst": calm,
   warm and growing. Forest green and cream canvases, one sunflower-yellow marker,
-  one grotesque typeface in two widths, and a leaf-shaped frame for photos.
+  one rounded typeface in three weights, and a leaf-shaped frame for photos.
   Every slide is one claim plus its evidence. Tuned for 960x540 Slidev decks.
 colors:
   forest: "#1E3A2B"
@@ -15,15 +15,15 @@ colors:
   ink: "#1B1F1C"
   sunflower: "#F2B705"
 typography:
-  display:     { fontFamily: Bricolage Grotesque, fontSize: 76px, fontWeight: 800, fontStretch: 84%, lineHeight: 0.98, letterSpacing: -0.02em }
-  headline:    { fontFamily: Bricolage Grotesque, fontSize: 42px, fontWeight: 700, fontStretch: 84%, lineHeight: 1.08, letterSpacing: -0.01em }
-  heading:     { fontFamily: Bricolage Grotesque, fontSize: 26px, fontWeight: 700, lineHeight: 1.2 }
-  body-lg:     { fontFamily: Bricolage Grotesque, fontSize: 28px, fontWeight: 400, lineHeight: 1.3 }
-  body:        { fontFamily: Bricolage Grotesque, fontSize: 24px, fontWeight: 400, lineHeight: 1.35 }
-  caption:     { fontFamily: Bricolage Grotesque, fontSize: 18px, fontWeight: 400, lineHeight: 1.3 }
-  quote:       { fontFamily: Bricolage Grotesque, fontSize: 42px, fontWeight: 500, fontStretch: 84%, lineHeight: 1.12 }
-  data-number: { fontFamily: Bricolage Grotesque, fontSize: 200px, fontWeight: 800, fontStretch: 84%, lineHeight: 0.86 }
-  data-label:  { fontFamily: Bricolage Grotesque, fontSize: 26px, fontWeight: 500, lineHeight: 1.2 }
+  display:     { fontFamily: Museo Sans Rounded, fontSize: 76px, fontWeight: 900, lineHeight: 0.98, letterSpacing: -0.02em }
+  headline:    { fontFamily: Museo Sans Rounded, fontSize: 42px, fontWeight: 700, lineHeight: 1.08, letterSpacing: -0.01em }
+  heading:     { fontFamily: Museo Sans Rounded, fontSize: 26px, fontWeight: 700, lineHeight: 1.2 }
+  body-lg:     { fontFamily: Museo Sans Rounded, fontSize: 28px, fontWeight: 300, lineHeight: 1.3 }
+  body:        { fontFamily: Museo Sans Rounded, fontSize: 24px, fontWeight: 300, lineHeight: 1.35 }
+  caption:     { fontFamily: Museo Sans Rounded, fontSize: 18px, fontWeight: 300, lineHeight: 1.3 }
+  quote:       { fontFamily: Museo Sans Rounded, fontSize: 42px, fontWeight: 300, lineHeight: 1.12 }
+  data-number: { fontFamily: Museo Sans Rounded, fontSize: 200px, fontWeight: 900, lineHeight: 0.86 }
+  data-label:  { fontFamily: Museo Sans Rounded, fontSize: 26px, fontWeight: 700, lineHeight: 1.2 }
 rounded:
   sm: 6px
   leaf: "0 46% 0 46%"
@@ -79,7 +79,7 @@ The story behind the brand is growth: a seed that becomes a harvest. Casper is a
 - **Nothing sits on a slide without a job.** No label above the headline, no footer, no card around text, no icon next to a point. If removing an element loses no information, it goes.
 - **Two canvases.** Cream for content. Forest green for the cover, dividers, statements and the end, so a dark slide always means "new part" or "this matters".
 - **One marker.** Sunflower yellow is the only accent. It sits behind the one word that carries the slide, and on most slides it is absent.
-- **One typeface, two voices.** Bricolage Grotesque, narrow and heavy for claims, normal width and regular for explanation. No serif, no italics, no uppercase labels.
+- **One typeface, two voices.** Museo Sans Rounded, heavy (900/700) for claims, light (300) for explanation. No serif, no italics, no uppercase labels.
 - **A leaf for photos.** Photos sit in a frame with two round and two sharp corners. Bullets repeat the shape in small.
 - **Plain Dutch.** Short sentences, active voice, "ik", "wij" and "jij".
 
@@ -130,14 +130,14 @@ Allowed text/background pairs: cream on forest, sage on forest, sunflower on for
 
 ## Typography
 
-Sizes are px on the 960×540 canvas. The font is self-hosted (`@fontsource-variable/bricolage-grotesque`, all axes) so decks work offline.
+Sizes are px on the 960×540 canvas. The font is self-hosted (OTF files in `theme/fonts/`, declared in `theme/styles/fonts.css`) so decks work offline. Three static weights exist: 300, 700 and 900; use no others.
 
-- **Display (76/800, width 84%):** cover title, divider title, statement, end. Max 3 lines.
-- **Headline (42/700, width 84%):** the claim of a content slide. Max 2 lines, sentence case, no full stop.
-- **Body-lg (28) / Body (24):** the few words under a headline. Normal width.
-- **Caption (18):** sources, attributions, signature, page number. The floor.
-- **Quote (42/500, width 84%):** upright, with real quotation marks; the opening mark hangs in the margin.
-- **Data number (200/800) + data label (26/500):** one number, one line that says what it counts.
+- **Display (76/900):** cover title, divider title, statement, end. Max 3 lines.
+- **Headline (42/700):** the claim of a content slide. Max 2 lines, sentence case, no full stop.
+- **Body-lg (28/300) / Body (24/300):** the few words under a headline.
+- **Caption (18/300):** sources, attributions, signature, page number. The floor.
+- **Quote (42/300):** upright, with real quotation marks; the opening mark hangs in the margin.
+- **Data number (200/900) + data label (26/700):** one number, one line that says what it counts.
 
 Emphasis inside text: **bold**. Headline emphasis: the marker, at most one word or short phrase.
 

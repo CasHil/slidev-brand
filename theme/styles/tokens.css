@@ -9,9 +9,9 @@
   --c-ink: #1B1F1C;
   --c-sunflower: #F2B705;
 
-  /* One family. Display sizes run narrower and heavier; the optical-size axis follows font-size. */
-  --f-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  --f-width-display: 84%;
+  /* One family, three static weights: 300 body, 700 headlines, 900 display. */
+  --f-sans: 'Museo Sans Rounded', system-ui, sans-serif;
+  --f-width-display: 100%;
   --f-width-text: 100%;
 
   /* Type scale (px on the 960x540 canvas; 1px = 1pt on a 16:9 PowerPoint slide) */
