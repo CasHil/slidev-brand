@@ -95,7 +95,7 @@ These come from presentation practice, and the limits live in the `content:` tok
 - **Nothing smaller than 18px**, and that size is for sources and attributions only. Body text is 24px. On this canvas 1px equals 1pt in PowerPoint, so this sits just under Kawasaki's 30-point rule; the word limits make up the difference.
 - **One number per slide.** A second number only when the slide is the comparison between the two.
 - **About 2 minutes per content slide.** A 20-minute talk has roughly 10 content slides (Kawasaki's 10/20/30), plus statements and dividers, which take seconds.
-- **Dividers look different from content** (dark, title low on the slide), so the audience sees a new part start.
+- **Dividers look different from content** (dark, title centred), so the audience sees a new part start.
 - **Photos reinforce the point.** A photo whose link to the headline needs explaining is decoration.
 - **Quiet motion.** Fade between slides. Builds only where order matters; see `casper-slides-animated`.
 
@@ -169,7 +169,7 @@ Implemented in `theme/components/` and `theme/styles/base.css`.
 | --- | --- | --- |
 | `cover` | Title slide | Forest. Display title (optional `<Marker>`), one subtitle line, `name` and `date` as signature. Optional `image` in a leaf frame. |
 | `default` | Claim + evidence | Cream (`dark: true` for forest). `# Headline sentence`, then the evidence. |
-| `divider` | New part | Forest. Display title low on the slide, optional one line. No numbering. |
+| `divider` | New part | Forest. Display title vertically centred, optional one line. No numbering. |
 | `statement` | One sentence that must land | Forest (`light: true` for cream). Display text, vertically centred. `build: words` or `build: lines`. |
 | `quote` | Something someone said | Cream. Quote of at most 20 words, `by: Naam, rol`. |
 | `image-right` / `image-left` | A claim with a photo | Leaf-framed photo next to headline and at most 2 sentences. |
