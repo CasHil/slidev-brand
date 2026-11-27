@@ -37,7 +37,7 @@ if (props.count) {
 /* One number is the evidence for the headline. Left-aligned, like everything else. */
 .stat-number {
   font-size: var(--t-data-number);
-  font-weight: 800;
+  font-weight: 900;
   font-stretch: var(--f-width-display);
   line-height: 0.86;
   letter-spacing: -0.03em;
@@ -49,7 +49,7 @@ if (props.count) {
   margin-top: 4px;
   max-width: 420px;
   font-size: var(--t-data-label);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.2;
 }
 </style>

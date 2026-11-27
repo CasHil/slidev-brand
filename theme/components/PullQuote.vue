@@ -18,7 +18,7 @@ defineProps<{ by?: string }>()
   margin: 0;
   padding: 0;
   border: 0;
-  font-weight: 500;
+  font-weight: 300;
   font-stretch: var(--f-width-display);
   font-size: var(--t-quote);
   line-height: 1.12;

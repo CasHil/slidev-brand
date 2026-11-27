@@ -8,8 +8,8 @@
   color: var(--c-ink);
   font-family: var(--f-sans);
   font-size: var(--t-body);
+  font-weight: 300;
   font-stretch: var(--f-width-text);
-  font-optical-sizing: auto;
   line-height: 1.35;
 }
 
@@ -40,7 +40,7 @@
 
 .slidev-layout.display-h1 h1 {
   font-size: var(--t-display);
-  font-weight: 800;
+  font-weight: 900;
   line-height: 0.98;
   letter-spacing: -0.02em;
 }
@@ -185,6 +185,7 @@ li.cross { color: var(--c-moss); }
 .signature {
   position: absolute;
   left: var(--s-margin-x);
+  right: var(--s-margin-x);
   bottom: 32px;
   display: flex;
   align-items: center;
@@ -195,6 +196,12 @@ li.cross { color: var(--c-moss); }
 
 .signature .sprout {
   color: var(--c-sunflower);
+}
+
+/* The date sits apart, in the opposite corner, so it reads as metadata. */
+.signature .muted {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Off by default. Turn on with `pageNumber: true` when the audience needs to refer back. */

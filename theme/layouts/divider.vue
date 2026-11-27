@@ -11,9 +11,8 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   max-width: 780px;
-  padding-bottom: 20px;
 }
 .slidev-layout.divider p {
   margin-top: 18px;
