@@ -6,7 +6,7 @@ argument-hint: "[deck folder] [what the deck is about]"
 
 # Casper slides
 
-The brand root `$BRAND` is two folders up from this file (`projects/slidev-brand/` in the home repo). It holds:
+The brand root `$BRAND` is two folders up from this file (`tooling/projects/slidev-brand/` in the home repo). It holds:
 
 - `DESIGN.md`: tokens and rules. **Read it in full before the first slide.**
 - `theme/`: the Slidev theme (layouts, components, styles, `composables/motion.ts`).
