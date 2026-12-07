@@ -170,8 +170,6 @@ li.cross { color: var(--c-moss); }
   inset: 0.1em -0.02em 0.04em;
   background: var(--c-sunflower);
   border-radius: var(--r-sm);
-  transform: rotate(-1.5deg);
-  transform-origin: left center;
   z-index: -1;
 }
 

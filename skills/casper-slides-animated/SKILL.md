@@ -13,7 +13,7 @@ Extends `casper-slides`: load that skill and `DESIGN.md` first. Layouts, tokens 
 - **Static first.** Design the slide without motion, then decide what moves. The last click must equal the static design.
 - **Animate to explain, not to decorate.** Per ~15 slides, at most 3–4 slides carry a real build. The rest are static or use plain `v-click`.
 - **Short and quiet.** 0.2–0.5 s, `power2.out`. One playful `pop` per slide at most.
-- **Full strength at rest.** Only opacity, translate and scale move. No colour shifts, glows, blurs or rotation (except the marker's fixed tilt).
+- **Full strength at rest.** Only opacity, translate and scale move. No colour shifts, glows, blurs or rotation.
 - **Motion needs a reason you can say in one sentence**: order (steps, question then answer), attention (the audience must not read ahead), or a number landing. "It looks nice" is not one.
 - **A build never adds content.** The slide at its last click still obeys the limits in DESIGN.md: one idea, at most 30 words under the headline, at most 4 list items.
 - **Reduced motion and PDF export jump to the final state** (handled by `useClickTimeline`).

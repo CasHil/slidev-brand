@@ -55,7 +55,7 @@ components:
   slide-dark:      { backgroundColor: "{colors.forest}", textColor: "{colors.cream}" }
   slide-statement: { backgroundColor: "{colors.forest}", textColor: "{colors.cream}", typography: "{typography.display}" }
   headline:        { typography: "{typography.headline}", width: "{spacing.title-max-width}" }
-  marker:          { backgroundColor: "{colors.sunflower}", textColor: "{colors.ink}", textColorOnDark: "{colors.forest-deep}", rounded: "{rounded.sm}", rotate: -1.5deg, padding: 0 0.14em }
+  marker:          { backgroundColor: "{colors.sunflower}", textColor: "{colors.ink}", textColorOnDark: "{colors.forest-deep}", rounded: "{rounded.sm}", padding: 0 0.14em }
   leaf-frame:      { rounded: "{rounded.leaf}", border: "none", placeholderColor: "{colors.sage}" }
   stat-number:     { textColor: "{colors.forest}", textColorOnDark: "{colors.sunflower}", typography: "{typography.data-number}" }
   stat-label:      { typography: "{typography.data-label}" }
@@ -152,7 +152,7 @@ Emphasis inside text: **bold**. Headline emphasis: the marker, at most one word 
 
 Implemented in `theme/components/` and `theme/styles/base.css`.
 
-- **`<Marker>`**: sunflower block behind one word, tilted −1.5°. `<Marker>oogst</Marker>`. At most one per slide, on at most one slide in three.
+- **`<Marker>`**: sunflower block behind one word, straight (never tilted: a slanted highlight is Tikkie's style). `<Marker>oogst</Marker>`. At most one per slide, on at most one slide in three.
 - **`<LeafImage src="" />`**: photo in the leaf frame. `flip` mirrors the leaf.
 - **`<Stat :value="250" label="leerlingen" />`**: one large number with a one-line label, left-aligned. `count` counts up on its click.
 - **`<PullQuote by="Naam, rol">`**: quote typography with a plain attribution. Used by the `quote` layout.
