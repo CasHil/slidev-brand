@@ -167,7 +167,7 @@ li.cross { color: var(--c-moss); }
 .marker::before {
   content: '';
   position: absolute;
-  inset: 0.1em -0.02em 0.04em;
+  inset: 0.1em -0.02em -0.1em; /* low enough for the descenders of g, j and p */
   background: var(--c-sunflower);
   border-radius: var(--r-sm);
   z-index: -1;

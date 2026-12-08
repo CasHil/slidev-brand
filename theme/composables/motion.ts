@@ -200,12 +200,29 @@ export function splitWords(el: HTMLElement): HTMLElement[] {
       for (const part of (node.textContent ?? '').split(/(\s+)/)) {
         if (!part) continue
         if (/^\s+$/.test(part)) {
-          frag.append(document.createTextNode(part))
+          // A span, not a bare text node: when the slide is still hidden, GSAP measures a word by
+          // moving it out and back in before its next *element* sibling, which would carry a bare
+          // space along and drop the space after a <Marker>.
+          const space = document.createElement('span')
+          space.textContent = part
+          frag.append(space)
           continue
         }
         const word = document.createElement('span')
         word.textContent = part
         word.style.display = 'inline-block'
+        // Punctuation right after an element (", dan" after a <Marker>) must not wrap onto
+        // the next line on its own: keep the two together in one unit.
+        const prev = frag.childNodes.length === 0 ? node.previousSibling : null
+        if (prev instanceof HTMLElement && out[out.length - 1] === prev && /^[,.;:!?)]/.test(part)) {
+          const pair = document.createElement('span')
+          pair.style.display = 'inline-block'
+          pair.style.whiteSpace = 'nowrap'
+          prev.replaceWith(pair)
+          pair.append(prev, word)
+          out[out.length - 1] = pair
+          continue
+        }
         frag.append(word)
         out.push(word)
       }
