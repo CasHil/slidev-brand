@@ -11,7 +11,6 @@ defineProps<{ image?: string; name?: string; date?: string | number }>()
       <LeafImage v-if="image" :src="image" class="cover-image" />
     </div>
     <div v-if="name || date" class="signature">
-      <Sprout />
       <span v-if="name">{{ name }}</span>
       <span v-if="date" class="muted">{{ date }}</span>
     </div>
@@ -19,8 +18,15 @@ defineProps<{ image?: string; name?: string; date?: string | number }>()
 </template>
 
 <style>
+.slidev-layout.cover {
+  padding: 58px 66px 44px;
+}
+.slidev-layout.cover .signature {
+  left: 66px;
+  right: 66px;
+}
 .slidev-layout.cover .cover-grid {
-  height: calc(100% - 40px);
+  height: calc(100% - 44px);
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
@@ -30,12 +36,14 @@ defineProps<{ image?: string; name?: string; date?: string | number }>()
   grid-template-columns: 1.35fr 1fr;
 }
 .slidev-layout.cover .cover-image {
-  height: 380px;
+  height: 300px;
+  width: 300px;
+  justify-self: end;
 }
 .slidev-layout.cover p {
   margin-top: 22px;
   font-size: var(--t-body-lg);
   line-height: 1.3;
-  color: var(--c-sage);
+  color: var(--c-haze);
 }
 </style>

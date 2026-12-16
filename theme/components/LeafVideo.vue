@@ -13,11 +13,9 @@ withDefaults(defineProps<{ src: string; flip?: boolean }>(), { flip: false })
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: var(--r-leaf);
-  background: var(--c-sage);
-}
-.leaf-video.flip {
-  border-radius: 46% 0 46% 0;
+  border-radius: var(--r-photo);
+  border: 5px solid var(--c-sunflower);
+  background: var(--c-track);
 }
 .leaf-video video {
   width: 100%;

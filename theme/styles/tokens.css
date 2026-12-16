@@ -1,38 +1,55 @@
-/* Casper brand tokens. Mirrors the YAML frontmatter of ../../DESIGN.md. */
+/* Casper brand tokens, matching cashil.dev. Mirrors the YAML frontmatter of ../../DESIGN.md. */
 :root {
   /* Colors */
-  --c-forest: #1E3A2B;
-  --c-forest-deep: #12261B;
-  --c-moss: #3F6A4B;
-  --c-sage: #B8CFB0;
-  --c-cream: #F5EFE0;
-  --c-ink: #1B1F1C;
-  --c-sunflower: #F2B705;
+  --c-indigo: #1F1D52;      /* ink: text on canvas, the dark panel */
+  --c-indigo-deep: #15133A; /* text on the marker on a dark panel */
+  --c-slate: #5F5D84;       /* secondary text on canvas */
+  --c-haze: #CFCBD0;        /* secondary text on indigo (cream at 80%) */
+  --c-canvas: #FBF7EC;      /* the light canvas */
+  --c-track: #F3EDDD;       /* quiet fills: tracks, placeholders, empty cells */
+  --c-border: #E6DEC9;      /* hairlines between rows */
+  --c-sunflower: #F2B705;   /* the one accent */
+  --c-highlight: #F7D77A;   /* the highlighter behind a word on canvas */
 
-  /* One family, three static weights: 300 body, 700 headlines, 900 display. */
-  --f-sans: 'Museo Sans Rounded', system-ui, sans-serif;
+  /* Old token names, kept so existing decks (informatica, talentprogramma) follow the new look. */
+  --c-forest: var(--c-indigo);
+  --c-forest-deep: var(--c-indigo-deep);
+  --c-moss: var(--c-slate);
+  --c-sage: var(--c-haze);
+  --c-cream: var(--c-canvas);
+  --c-ink: var(--c-indigo);
+
+  /* Two families: Bricolage Grotesque for claims, Figtree for explanation. */
+  --f-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --f-sans: 'Figtree', system-ui, sans-serif;
+  --f-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --f-width-display: 100%;
   --f-width-text: 100%;
 
   /* Type scale (px on the 960x540 canvas; 1px = 1pt on a 16:9 PowerPoint slide) */
-  --t-display: 76px;
+  --t-display: 74px;
   --t-headline: 42px;
   --t-heading: 26px;
   --t-body-lg: 28px;
   --t-body: 24px;
   --t-caption: 18px;
-  --t-quote: 42px;
+  --t-quote: 40px;
   --t-data-number: 200px;
   --t-data-label: 26px;
 
   /* Radii */
   --r-sm: 6px;
-  --r-leaf: 0 46% 0 46%;
+  --r-md: 14px;
+  --r-panel: 30px;
+  --r-photo: 40px;
+  --r-pill: 999px;
+  --r-leaf: var(--r-photo); /* old name */
 
   /* Spacing */
   --s-margin-x: 56px;
   --s-margin-top: 48px;
   --s-margin-bottom: 44px;
+  --s-panel-inset: 14px;
   --s-gap: 40px;
   --s-title-max: 820px;
   --s-text-max: 680px;

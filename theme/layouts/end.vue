@@ -8,13 +8,20 @@ defineProps<{ name?: string }>()
       <slot />
     </div>
     <div v-if="name" class="signature">
-      <Sprout />
       <span>{{ name }}</span>
     </div>
   </div>
 </template>
 
 <style>
+.slidev-layout.end.is-dark {
+  padding-left: 66px;
+  padding-right: 66px;
+}
+.slidev-layout.end .signature {
+  left: 66px;
+  right: 66px;
+}
 .slidev-layout.end .end-inner {
   height: calc(100% - 40px);
   display: flex;
@@ -26,6 +33,6 @@ defineProps<{ name?: string }>()
   margin-top: 22px;
   font-size: var(--t-body-lg);
   line-height: 1.3;
-  color: var(--c-sage);
+  color: var(--c-haze);
 }
 </style>

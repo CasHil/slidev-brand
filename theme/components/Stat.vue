@@ -37,17 +37,18 @@ if (props.count) {
 /* One number is the evidence for the headline. Left-aligned, like everything else. */
 .stat-number {
   font-size: var(--t-data-number);
-  font-weight: 900;
-  font-stretch: var(--f-width-display);
+  font-family: var(--f-display);
+  font-weight: 800;
   line-height: 0.86;
   letter-spacing: -0.03em;
   margin-left: -0.04em;
-  color: var(--c-forest);
+  color: var(--c-indigo);
   font-variant-numeric: tabular-nums;
 }
 .stat-label {
   margin-top: 4px;
   max-width: 420px;
+  font-family: var(--f-display);
   font-size: var(--t-data-label);
   font-weight: 700;
   line-height: 1.2;

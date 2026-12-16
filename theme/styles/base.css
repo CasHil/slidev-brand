@@ -1,30 +1,41 @@
-/* Casper brand base styles. Tokens in tokens.css, rules in ../../DESIGN.md. */
+/* Casper brand base styles, matching cashil.dev. Tokens in tokens.css, rules in ../../DESIGN.md. */
 
 .slidev-layout {
   position: relative;
   height: 100%;
   padding: var(--s-margin-top) var(--s-margin-x) var(--s-margin-bottom);
-  background: var(--c-cream);
-  color: var(--c-ink);
+  background: var(--c-canvas);
+  color: var(--c-indigo);
   font-family: var(--f-sans);
   font-size: var(--t-body);
-  font-weight: 300;
-  font-stretch: var(--f-width-text);
-  line-height: 1.35;
+  font-weight: 400;
+  line-height: 1.38;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* Dark slides are an indigo panel with rounded corners on the cream canvas, like the hero on
+   cashil.dev. The panel is a pseudo-element behind the content, so layouts need no wrapper. */
 .slidev-layout.is-dark {
-  background: var(--c-forest);
-  color: var(--c-cream);
+  isolation: isolate;
+  background: var(--c-canvas);
+  color: var(--c-canvas);
+}
+.slidev-layout.is-dark::before {
+  content: '';
+  position: absolute;
+  inset: var(--s-panel-inset);
+  border-radius: var(--r-panel);
+  background: var(--c-indigo);
+  z-index: -1;
 }
 
 /* ---------- Type ---------- */
 
 .slidev-layout h1,
 .slidev-layout h2 {
-  font-family: var(--f-sans);
-  font-weight: 700;
-  font-stretch: var(--f-width-display);
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-optical-sizing: auto;
   text-wrap: balance;
   margin: 0;
   color: inherit;
@@ -33,19 +44,19 @@
 /* The headline is a sentence: the claim of the slide. */
 .slidev-layout h1 {
   font-size: var(--t-headline);
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   max-width: var(--s-title-max);
 }
 
 .slidev-layout.display-h1 h1 {
   font-size: var(--t-display);
-  font-weight: 900;
   line-height: 0.98;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .slidev-layout h3 {
+  font-family: var(--f-display);
   font-size: var(--t-heading);
   font-weight: 700;
   line-height: 1.2;
@@ -67,6 +78,10 @@
 .slidev-layout .caption {
   font-size: var(--t-caption);
   line-height: 1.3;
+  color: var(--c-slate);
+}
+.is-dark .caption {
+  color: var(--c-haze);
 }
 
 .slidev-layout strong {
@@ -75,21 +90,21 @@
 
 /* Inline code: a tint of the text colour, so it works on both canvases. */
 .slidev-layout :not(pre) > code {
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 0.86em;
+  font-family: var(--f-mono);
+  font-size: 0.84em;
   font-weight: 500;
   color: inherit;
-  background: color-mix(in srgb, currentColor 12%, transparent);
+  background: color-mix(in srgb, currentColor 9%, transparent);
   border-radius: var(--r-sm);
-  padding: 0.08em 0.3em;
+  padding: 0.06em 0.3em;
 }
 
 .muted {
-  color: var(--c-moss);
+  color: var(--c-slate);
 }
 
 .is-dark .muted {
-  color: var(--c-sage);
+  color: var(--c-haze);
 }
 
 /* ---------- Content area ---------- */
@@ -102,7 +117,7 @@
   align-items: start;
 }
 
-/* ---------- Lists with leaf bullets ---------- */
+/* ---------- Lists ---------- */
 
 .slidev-layout ul {
   list-style: none;
@@ -117,19 +132,42 @@
   line-height: 1.25;
 }
 
+/* A small sunflower dot, the accent at its quietest. */
 .slidev-layout ul > li::before {
   content: '';
   position: absolute;
-  left: 2px;
-  top: 0.42em;
-  width: 13px;
-  height: 13px;
-  background: var(--c-moss);
-  border-radius: 0 50% 0 50%;
+  left: 3px;
+  top: 0.46em;
+  width: 11px;
+  height: 11px;
+  background: var(--c-sunflower);
+  border-radius: 50%;
 }
 
-.is-dark ul > li::before {
-  background: var(--c-sage);
+/* Rows, like "The short version" on cashil.dev: hairlines between items, an optional
+   left column in muted text. <ul class="rows"><li><span>2025</span> Teacher</li></ul> */
+.slidev-layout ul.rows > li {
+  padding: 14px 0;
+  margin: 0;
+  border-top: 1.5px solid var(--c-border);
+  display: flex;
+  gap: 28px;
+}
+.slidev-layout ul.rows > li:last-child {
+  border-bottom: 1.5px solid var(--c-border);
+}
+.slidev-layout ul.rows > li::before {
+  content: none;
+}
+.slidev-layout ul.rows > li > span:first-child {
+  flex: 0 0 150px;
+  color: var(--c-slate);
+}
+.is-dark ul.rows > li {
+  border-color: color-mix(in srgb, var(--c-canvas) 18%, transparent);
+}
+.is-dark ul.rows > li > span:first-child {
+  color: var(--c-haze);
 }
 
 /* Before/after and do/don't. The cross side steps back; no second accent colour. */
@@ -146,59 +184,65 @@ li.cross::after {
   font-weight: 700;
 }
 
-li.check::after { content: '✓'; color: var(--c-forest); }
-li.cross::after { content: '✗'; color: var(--c-moss); }
-li.cross { color: var(--c-moss); }
+li.check::after { content: '✓'; color: var(--c-indigo); }
+li.cross::after { content: '✗'; color: var(--c-slate); }
+li.cross { color: var(--c-slate); }
 .is-dark li.check::after { color: var(--c-sunflower); }
 .is-dark li.cross,
-.is-dark li.cross::after { color: var(--c-sage); }
+.is-dark li.cross::after { color: var(--c-haze); }
 
 /* ---------- Marker ---------- */
 
+/* On canvas: a highlighter behind the word, as on cashil.dev. */
 .marker {
   position: relative;
   display: inline-block;
   z-index: 0;
-  color: var(--c-ink);
-  padding: 0 0.14em;
+  color: var(--c-indigo);
+  padding: 0 0.12em;
   white-space: nowrap;
 }
 
 .marker::before {
   content: '';
   position: absolute;
-  inset: 0.1em -0.02em -0.1em; /* low enough for the descenders of g, j and p */
-  background: var(--c-sunflower);
-  border-radius: var(--r-sm);
+  inset: 0.12em -0.02em -0.04em; /* low enough for the descenders of g, j and p */
+  background: var(--c-highlight);
+  border-radius: 0.14em;
   z-index: -1;
 }
 
+/* On the indigo panel: the word itself turns sunflower, like "500 students". */
 .is-dark .marker {
-  color: var(--c-forest-deep);
+  color: var(--c-sunflower);
+  padding: 0;
+}
+.is-dark .marker::before {
+  content: none;
 }
 
 /* ---------- Signature and page number ---------- */
 
-/* Who is talking: sprout + name, on the cover and the end slide only. */
+/* Who is talking: the name, on the cover and the end slide only. */
 .signature {
   position: absolute;
   left: var(--s-margin-x);
   right: var(--s-margin-x);
-  bottom: 32px;
+  bottom: 38px;
   display: flex;
   align-items: center;
   gap: 10px;
+  font-family: var(--f-display);
   font-size: var(--t-caption);
+  font-weight: 800;
   line-height: 1;
-}
-
-.signature .sprout {
-  color: var(--c-sunflower);
 }
 
 /* The date sits apart, in the opposite corner, so it reads as metadata. */
 .signature .muted {
   margin-left: auto;
+  font-family: var(--f-sans);
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 
@@ -210,11 +254,12 @@ li.cross { color: var(--c-moss); }
   font-size: var(--t-caption);
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--c-moss);
+  color: var(--c-slate);
 }
 
 .is-dark .page-number {
-  color: var(--c-sage);
+  color: var(--c-haze);
+  bottom: 28px;
 }
 
 /* ---------- Motion ---------- */
@@ -243,7 +288,7 @@ li.cross { color: var(--c-moss); }
   grid-template-columns: 1fr 1.15fr;
 }
 .slidev-layout.image-split .image-split-img {
-  height: 420px;
+  height: 400px;
 }
 .slidev-layout.image-split h1 {
   margin-bottom: 20px;

@@ -1,38 +1,44 @@
 ---
-version: 0.3.0
+version: 0.4.0
 name: Casper
 description: >-
-  Personal visual identity of Casper Hildebrand. "Van zaadje tot oogst": calm,
-  warm and growing. Forest green and cream canvases, one sunflower-yellow marker,
-  one rounded typeface in three weights, and a leaf-shaped frame for photos.
-  Every slide is one claim plus its evidence. Tuned for 960x540 Slidev decks.
+  Personal visual identity of Casper Hildebrand, matching cashil.dev. Indigo ink
+  on a warm cream canvas, one sunflower accent, Bricolage Grotesque for claims
+  and Figtree for explanation, and rounded indigo panels for the slides that
+  matter. Every slide is one claim plus its evidence. Tuned for 960x540 Slidev decks.
 colors:
-  forest: "#1E3A2B"
-  forest-deep: "#12261B"
-  moss: "#3F6A4B"
-  sage: "#B8CFB0"
-  cream: "#F5EFE0"
-  ink: "#1B1F1C"
+  indigo: "#1F1D52"
+  indigo-deep: "#15133A"
+  slate: "#5F5D84"
+  haze: "#CFCBD0"
+  canvas: "#FBF7EC"
+  track: "#F3EDDD"
+  border: "#E6DEC9"
   sunflower: "#F2B705"
+  highlight: "#F7D77A"
 typography:
-  display:     { fontFamily: Museo Sans Rounded, fontSize: 76px, fontWeight: 900, lineHeight: 0.98, letterSpacing: -0.02em }
-  headline:    { fontFamily: Museo Sans Rounded, fontSize: 42px, fontWeight: 700, lineHeight: 1.08, letterSpacing: -0.01em }
-  heading:     { fontFamily: Museo Sans Rounded, fontSize: 26px, fontWeight: 700, lineHeight: 1.2 }
-  body-lg:     { fontFamily: Museo Sans Rounded, fontSize: 28px, fontWeight: 300, lineHeight: 1.3 }
-  body:        { fontFamily: Museo Sans Rounded, fontSize: 24px, fontWeight: 300, lineHeight: 1.35 }
-  caption:     { fontFamily: Museo Sans Rounded, fontSize: 18px, fontWeight: 300, lineHeight: 1.3 }
-  quote:       { fontFamily: Museo Sans Rounded, fontSize: 42px, fontWeight: 300, lineHeight: 1.12 }
-  data-number: { fontFamily: Museo Sans Rounded, fontSize: 200px, fontWeight: 900, lineHeight: 0.86 }
-  data-label:  { fontFamily: Museo Sans Rounded, fontSize: 26px, fontWeight: 700, lineHeight: 1.2 }
+  display:     { fontFamily: Bricolage Grotesque, fontSize: 74px, fontWeight: 800, lineHeight: 0.98, letterSpacing: -0.025em }
+  headline:    { fontFamily: Bricolage Grotesque, fontSize: 42px, fontWeight: 800, lineHeight: 1.04, letterSpacing: -0.015em }
+  heading:     { fontFamily: Bricolage Grotesque, fontSize: 26px, fontWeight: 700, lineHeight: 1.2 }
+  body-lg:     { fontFamily: Figtree, fontSize: 28px, fontWeight: 400, lineHeight: 1.3 }
+  body:        { fontFamily: Figtree, fontSize: 24px, fontWeight: 400, lineHeight: 1.38 }
+  caption:     { fontFamily: Figtree, fontSize: 18px, fontWeight: 400, lineHeight: 1.3 }
+  quote:       { fontFamily: Bricolage Grotesque, fontSize: 40px, fontWeight: 600, lineHeight: 1.1 }
+  data-number: { fontFamily: Bricolage Grotesque, fontSize: 200px, fontWeight: 800, lineHeight: 0.86 }
+  data-label:  { fontFamily: Bricolage Grotesque, fontSize: 26px, fontWeight: 700, lineHeight: 1.2 }
 rounded:
   sm: 6px
-  leaf: "0 46% 0 46%"
+  md: 14px
+  panel: 30px
+  photo: 40px
+  pill: 999px
 spacing:
   canvas-width: 960px
   canvas-height: 540px
   margin-x: 56px
   margin-top: 48px
   margin-bottom: 44px
+  panel-inset: 14px
   gap: 40px
   title-max-width: 820px
   text-max-width: 680px
@@ -51,37 +57,38 @@ content:
   minutes-per-content-slide: 2
   builds-per-15-slides: 4
 components:
-  slide:           { backgroundColor: "{colors.cream}", textColor: "{colors.ink}", typography: "{typography.body}" }
-  slide-dark:      { backgroundColor: "{colors.forest}", textColor: "{colors.cream}" }
-  slide-statement: { backgroundColor: "{colors.forest}", textColor: "{colors.cream}", typography: "{typography.display}" }
+  slide:           { backgroundColor: "{colors.canvas}", textColor: "{colors.indigo}", typography: "{typography.body}" }
+  slide-dark:      { backgroundColor: "{colors.canvas}", panelColor: "{colors.indigo}", panelInset: "{spacing.panel-inset}", panelRadius: "{rounded.panel}", textColor: "{colors.canvas}" }
+  slide-statement: { backgroundColor: "{colors.canvas}", panelColor: "{colors.indigo}", textColor: "{colors.canvas}", typography: "{typography.display}" }
   headline:        { typography: "{typography.headline}", width: "{spacing.title-max-width}" }
-  marker:          { backgroundColor: "{colors.sunflower}", textColor: "{colors.ink}", textColorOnDark: "{colors.forest-deep}", rounded: "{rounded.sm}", padding: 0 0.14em }
-  leaf-frame:      { rounded: "{rounded.leaf}", border: "none", placeholderColor: "{colors.sage}" }
-  stat-number:     { textColor: "{colors.forest}", textColorOnDark: "{colors.sunflower}", typography: "{typography.data-number}" }
+  marker:          { backgroundColor: "{colors.highlight}", textColor: "{colors.indigo}", textColorOnDark: "{colors.sunflower}", rounded: 0.14em }
+  photo-frame:     { rounded: "{rounded.photo}", border: "5px solid {colors.sunflower}", placeholderColor: "{colors.track}" }
+  stat-number:     { textColor: "{colors.indigo}", textColorOnDark: "{colors.sunflower}", typography: "{typography.data-number}" }
   stat-label:      { typography: "{typography.data-label}" }
-  quote:           { typography: "{typography.quote}", attributionColor: "{colors.moss}", attributionColorOnDark: "{colors.sage}", attributionTypography: "{typography.body}" }
-  bullet:          { textColor: "{colors.moss}", textColorOnDark: "{colors.sage}", shape: leaf }
-  check:           { textColor: "{colors.forest}", textColorOnDark: "{colors.sunflower}" }
-  cross:           { textColor: "{colors.moss}", textColorOnDark: "{colors.sage}" }
-  signature:       { textColor: "{colors.cream}", iconColor: "{colors.sunflower}", typography: "{typography.caption}" }
-  page-number:     { textColor: "{colors.moss}", textColorOnDark: "{colors.sage}", typography: "{typography.caption}", default: off }
+  quote:           { typography: "{typography.quote}", markColor: "{colors.sunflower}", attributionColor: "{colors.slate}", attributionColorOnDark: "{colors.haze}", attributionTypography: "{typography.body}" }
+  bullet:          { color: "{colors.sunflower}", shape: dot }
+  rows:            { divider: "1.5px solid {colors.border}", labelColor: "{colors.slate}" }
+  check:           { textColor: "{colors.indigo}", textColorOnDark: "{colors.sunflower}" }
+  cross:           { textColor: "{colors.slate}", textColorOnDark: "{colors.haze}" }
+  signature:       { textColor: "{colors.canvas}", typography: "{typography.caption}", fontFamily: Bricolage Grotesque, fontWeight: 800 }
+  page-number:     { textColor: "{colors.slate}", textColorOnDark: "{colors.haze}", typography: "{typography.caption}", default: off }
 ---
 
 # Casper DESIGN.md
 
-How Casper's slides look, for people and for AI agents that build them. The tokens above are normative; the prose explains when and why. The CSS implementation lives in `theme/styles/tokens.css`; if the two disagree, fix the CSS. `scripts/slide-budget.mjs` reads the `content:` limits straight from this file.
+How Casper's slides look, for people and for AI agents that build them. Since version 0.4 (December 2026) the slides match [cashil.dev](https://cashil.dev/), so a talk and the site read as one person. The tokens above are normative; the prose explains when and why. The CSS implementation lives in `theme/styles/tokens.css`; if the two disagree, fix the CSS. `scripts/slide-budget.mjs` reads the `content:` limits straight from this file.
 
 ## Overview
 
-The story behind the brand is growth: a seed that becomes a harvest. Casper is a developer who likes to share knowledge and see others grow. The look is calm, warm and confident.
+The look is the one on cashil.dev: calm, warm and direct, with one bright accent that points at what matters.
 
-- **One claim per slide.** The headline is a full sentence that says what the audience should remember. Everything under it is evidence for that sentence: a photo, a number, a contrast, a short list.
+- **One claim per slide.** The headline is a full sentence that says what the audience should remember. Everything under it is evidence for that sentence: a picture, a number, a contrast, a short list.
 - **Nothing sits on a slide without a job.** No label above the headline, no footer, no card around text, no icon next to a point. If removing an element loses no information, it goes.
-- **Two canvases.** Cream for content. Forest green for the cover, dividers, statements and the end, so a dark slide always means "new part" or "this matters".
-- **One marker.** Sunflower yellow is the only accent. It sits behind the one word that carries the slide, and on most slides it is absent.
-- **One typeface, two voices.** Museo Sans Rounded, heavy (900/700) for claims, light (300) for explanation. No serif, no italics, no uppercase labels.
-- **A leaf for photos.** Photos sit in a frame with two round and two sharp corners. Bullets repeat the shape in small.
-- **Plain Dutch.** Short sentences, active voice, "ik", "wij" and "jij".
+- **Two surfaces.** Cream canvas for content. A rounded indigo panel on the canvas for the cover, dividers, statements and the end, like the hero on the site, so a dark slide always means "new part" or "this matters".
+- **One accent.** Sunflower yellow. On the canvas it is a highlighter behind one word; on the indigo panel the word itself turns sunflower. On most slides it is absent.
+- **Two typefaces, two voices.** Bricolage Grotesque (800) for claims, Figtree (400) for explanation. No italics, no uppercase labels.
+- **Pictures that explain.** Diagrams and small animated visuals in the same palette carry the evidence when a number or a photo can't. Photos sit in a rounded frame with a sunflower border.
+- **Plain language.** Short sentences, active voice, "ik", "wij" and "jij" (or "I", "we" and "you").
 
 ## Slide rules
 
@@ -109,35 +116,39 @@ These read as machine-made, or add nothing. They were removed from the brand; do
 - **Cards, chips, pills and badges.** Group with whitespace. There is no `<Card>` and no `.chip`.
 - **Three equal columns**, each with an icon, a bold title and a line of text.
 - **Rows of stat tiles** that give several numbers equal weight.
-- **Coloured accent bars** beside or above text blocks, decorative rules and hairlines.
+- **Coloured accent bars** beside or above text blocks and decorative rules. The only hairlines are the ones between rows in `ul.rows`.
 - **Italic serif flourishes** and mixed-family emphasis. Emphasis is bold, or the marker.
-- **A second accent colour.** The earlier clay red is gone; "not this" is a ✗ in moss with muted text.
-- **Gradients, glows, shadows, stock icons, emoji as decoration.**
+- **A second accent colour.** "Not this" is a ✗ in slate with muted text.
+- **Gradients, glows, shadows, stock icons, emoji as decoration.** A diagram is not decoration: it shows the claim.
 - **Dashes as style.** No em or en dash in slide copy. No middle dots between facts.
 - **Centred everything.** Text is left-aligned on every layout.
 
 ## Colors
 
-- **Forest `#1E3A2B`**: dark canvas; numbers and ✓ on cream. Cream text on forest passes AAA.
-- **Forest deep `#12261B`**: text on the marker when the slide is dark.
-- **Moss `#3F6A4B`**: bullets, attributions, the "not this" side of a contrast, page numbers on cream.
-- **Sage `#B8CFB0`**: secondary text on forest (subtitles, attributions); photo placeholder.
-- **Cream `#F5EFE0`**: light canvas, and main text colour on forest.
-- **Ink `#1B1F1C`**: text on cream and on sunflower.
-- **Sunflower `#F2B705`**: the marker, the number on a dark stat slide, the sprout in the signature. Always with ink or forest-deep text on top. Never a background, never body text.
+- **Indigo `#1F1D52`**: the ink. Text on canvas, the dark panel, numbers and ✓ on canvas.
+- **Indigo deep `#15133A`**: reserved for text on a sunflower fill on the panel.
+- **Slate `#5F5D84`**: secondary text on canvas: attributions, captions, the "not this" side of a contrast, labels in diagrams.
+- **Haze `#CFCBD0`**: secondary text on the indigo panel (the site's cream at 80%).
+- **Canvas `#FBF7EC`**: the light surface, and the text colour on the panel.
+- **Track `#F3EDDD`**: quiet fills: empty cells, bars that haven't filled, panels inside a diagram, photo placeholder.
+- **Border `#E6DEC9`**: hairlines between rows and axis lines.
+- **Sunflower `#F2B705`**: the accent. The marker word on the panel, the bullet dot, the photo border, the one highlighted thing in a diagram. Always with indigo text on top. Never body text on canvas.
+- **Highlight `#F7D77A`**: the highlighter behind a marked word on canvas.
 
-Allowed text/background pairs: cream on forest, sage on forest, sunflower on forest, ink on cream, forest on cream, moss on cream, ink on sunflower.
+Allowed text/background pairs: canvas on indigo, haze on indigo, sunflower on indigo, indigo on canvas, slate on canvas, indigo on track, indigo on sunflower, indigo on highlight.
+
+Old token names (`--c-forest`, `--c-moss`, `--c-sage`, `--c-cream`, `--c-ink`) still work and point at the new colours, so older decks follow along. Use the new names in new work.
 
 ## Typography
 
-Sizes are px on the 960×540 canvas. The font is self-hosted (OTF files in `theme/fonts/`, declared in `theme/styles/fonts.css`) so decks work offline. Three static weights exist: 300, 700 and 900; use no others.
+Sizes are px on the 960×540 canvas. Both families are variable fonts, self-hosted from `theme/fonts/` (SIL OFL, licences next to them) and declared in `theme/styles/fonts.css`, so decks work offline.
 
-- **Display (76/900):** cover title, divider title, statement, end. Max 3 lines.
-- **Headline (42/700):** the claim of a content slide. Max 2 lines, sentence case, no full stop.
-- **Body-lg (28/300) / Body (24/300):** the few words under a headline.
-- **Caption (18/300):** sources, attributions, signature, page number. The floor.
-- **Quote (42/300):** upright, with real quotation marks; the opening mark hangs in the margin.
-- **Data number (200/900) + data label (26/700):** one number, one line that says what it counts.
+- **Display (74/800, Bricolage):** cover title, divider title, statement, end. Max 3 lines.
+- **Headline (42/800, Bricolage):** the claim of a content slide. Max 2 lines, sentence case, no full stop.
+- **Body-lg (28/400) / Body (24/400), Figtree:** the few words under a headline.
+- **Caption (18/400, Figtree):** sources, attributions, signature date, page number, diagram labels. The floor.
+- **Quote (40/600, Bricolage):** upright, with real quotation marks; the opening mark hangs in the margin in sunflower.
+- **Data number (200/800) + data label (26/700), Bricolage:** one number, one line that says what it counts.
 
 Emphasis inside text: **bold**. Headline emphasis: the marker, at most one word or short phrase.
 
@@ -152,49 +163,51 @@ Emphasis inside text: **bold**. Headline emphasis: the marker, at most one word 
 
 Implemented in `theme/components/` and `theme/styles/base.css`.
 
-- **`<Marker>`**: sunflower block behind one word, straight (never tilted: a slanted highlight is Tikkie's style). `<Marker>oogst</Marker>`. At most one per slide, on at most one slide in three.
-- **`<LeafImage src="" />`**: photo in the leaf frame. `flip` mirrors the leaf.
-- **`<Stat :value="250" label="leerlingen" />`**: one large number with a one-line label, left-aligned. `count` counts up on its click.
+- **`<Marker>`**: one word that carries the slide. On canvas a highlighter (`highlight`) behind it, on the panel the word turns sunflower. At most one per slide, on at most one slide in three.
+- **`<LeafImage src="" />`**: photo in the rounded frame with a sunflower border (the name stays for older decks; the frame is no longer a leaf).
+- **`<Stat :value="250" label="leerlingen" />`**: one large number with a one-line label, left-aligned. `count` counts up on its click; `suffix="%"` for units.
 - **`<PullQuote by="Naam, rol">`**: quote typography with a plain attribution. Used by the `quote` layout.
 - **`<Stagger>`**: reveals list items one per click.
-- **Lists:** `ul` gets leaf bullets automatically.
+- **Lists:** `ul` gets a small sunflower dot. `ul.rows` gives the site's "short version" rows: hairlines between items, an optional first `<span>` as a muted left column.
 - **`li.check` / `li.cross`**: ✓ and ✗ for a contrast or before/after. The ✗ line is muted.
-- **Signature:** sprout + name, bottom-left on the cover and end slides only. It says who is talking; it is not a footer.
-- **`pageNumber: true`**: a plain number bottom-right. Set it under `defaults:` in the headmatter for a whole deck, only when people will refer back to slides.
+- **Signature:** the name in Bricolage, bottom-left on the cover and end slides only. It says who is talking; it is not a footer.
+- **`pageNumber: true`**: a plain number bottom-right, only when people will refer back to slides.
 - **Inline code:** monospace on a tint of the text colour.
+- **Story visuals:** a deck can add its own SVG components in `components/` built on `theme/composables/motion.ts` (see `casper-slides-animated`). Use only the palette above: indigo for what is there, sunflower for the one thing that matters, track for what is empty, slate for labels.
 
 ## Slidev layouts
 
 | Layout | Use | Recipe |
 | --- | --- | --- |
-| `cover` | Title slide | Forest. Display title (optional `<Marker>`), one subtitle line, `name` and `date` as signature. Optional `image` in a leaf frame. |
-| `default` | Claim + evidence | Cream (`dark: true` for forest). `# Headline sentence`, then the evidence. |
-| `divider` | New part | Forest. Display title vertically centred, optional one line. No numbering. |
-| `statement` | One sentence that must land | Forest (`light: true` for cream). Display text, vertically centred. `build: words` or `build: lines`. |
-| `quote` | Something someone said | Cream. Quote of at most 20 words, `by: Naam, rol`. |
-| `image-right` / `image-left` | A claim with a photo | Leaf-framed photo next to headline and at most 2 sentences. |
-| `stats` | A number as evidence | Headline says what the number means; one `<Stat>` below. Two in `.stats-row` only for a before/after. |
-| `end` | Closing | Forest. The one sentence to remember, optional line (contact, link), `name` as signature. |
+| `cover` | Title slide | Indigo panel. Display title (optional `<Marker>`), one subtitle line, `name` and `date` as signature. Optional `image` in the photo frame. |
+| `default` | Claim + evidence | Canvas (`dark: true` for the panel). `# Headline sentence`, then the evidence. |
+| `divider` | New part | Indigo panel. Display title vertically centred, optional one line. No numbering. |
+| `statement` | One sentence that must land | Indigo panel (`light: true` for canvas). Display text, vertically centred. `build: words` or `build: lines`. |
+| `quote` | Something someone said | Canvas. Quote of at most 20 words, `by: Naam, rol`. |
+| `image-right` / `image-left` | A claim with a photo | Framed photo next to headline and at most 2 sentences. |
+| `stats` | A number as evidence | Headline says what the number means; one `<Stat>` below, optionally next to a visual of the same number. Two in `.stats-row` only for a before/after. |
+| `end` | Closing | Indigo panel. The one sentence to remember, optional line (contact, link), `name` as signature. |
 
 ## Do's and Don'ts
 
 Do:
 - Write the headline as the sentence you want repeated after the talk.
-- Use dark slides for parts and statements, cream for evidence.
+- Use the indigo panel for parts and statements, the canvas for evidence.
 - Split a slide the moment it carries a second idea.
 - Leave slides without a marker; it works because it is rare.
-- Put photos in the leaf frame.
+- Put photos in the rounded frame.
+- Draw the evidence when a list would only describe it.
 
 Don't:
 - Don't add a label, number or tag above a headline.
 - Don't wrap text in a box to make a slide look fuller.
 - Don't shrink type below 18px or exceed the word limits to make content fit.
-- Don't put cream or white text on sunflower, or use sunflower as a background.
+- Don't put cream or white text on sunflower, or use sunflower as a slide background.
 - Don't use more than one marker on a slide.
 
 ## Imagery
 
-Real photos (people, plants, places) over illustrations. Warm, natural light. Always in the leaf frame. No pills, tags or captions on top of a photo.
+Real photos (people, places) in the rounded frame with the sunflower border, as on the site. Diagrams and animated visuals in the brand palette when the claim is a process, a comparison or a change over time. No pills, tags or captions on top of a photo.
 
 ## Voice
 
@@ -204,7 +217,7 @@ Calm, direct, a little self-deprecating. Dutch slide copy is checked with Vale (
 
 When asked for a slide in this brand:
 
-1. Read this file and `theme/styles/tokens.css`. Never hard-code other colours or fonts.
+1. Read this file and `theme/styles/tokens.css`. Never hard-code other colours or fonts (GSAP colour tweens need hex: use the values above).
 2. Write the claim first: one sentence, at most 10 words. If you need "and", it is two slides.
 3. Pick the evidence (photo, number, contrast, list of at most 4) and the layout that carries it. Default to `default`.
 4. Check: one idea? At most 30 words under the headline? Nothing below 18px? No label, box, footer or icon that could be removed without losing information? At most one marker, and not on every slide? A third empty?

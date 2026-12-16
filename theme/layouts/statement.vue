@@ -36,6 +36,14 @@ else if (props.build === 'words') {
 </template>
 
 <style>
+.slidev-layout.statement.is-dark {
+  padding-left: 66px;
+  padding-right: 66px;
+}
+.slidev-layout.statement .signature {
+  left: 66px;
+  right: 66px;
+}
 .slidev-layout.statement .statement-inner {
   height: 100%;
   display: flex;
@@ -52,6 +60,6 @@ else if (props.build === 'words') {
   line-height: 1.3;
 }
 .slidev-layout.statement.is-dark p {
-  color: var(--c-sage);
+  color: var(--c-haze);
 }
 </style>

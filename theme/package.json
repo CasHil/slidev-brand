@@ -1,8 +1,8 @@
 {
   "name": "slidev-theme-casper",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
-  "description": "Casper's personal Slidev theme: forest green, cream, one sunflower marker and one typeface (Museo Sans Rounded, self-hosted). See ../DESIGN.md.",
+  "description": "Casper's personal Slidev theme, matching cashil.dev: indigo and cream, one sunflower accent, Bricolage Grotesque and Figtree (self-hosted). See ../DESIGN.md.",
   "keywords": [
     "slidev-theme",
     "slidev"
@@ -19,7 +19,8 @@
       "canvasWidth": 960,
       "aspectRatio": "16/9",
       "fonts": {
-        "sans": "Museo Sans Rounded",
+        "sans": "Figtree",
+        "serif": "Bricolage Grotesque",
         "provider": "none"
       }
     }

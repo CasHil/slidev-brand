@@ -13,11 +13,9 @@ defineProps<{ src: string; alt?: string; flip?: boolean }>()
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: var(--r-leaf);
-  background: var(--c-sage);
-}
-.leaf-image.flip {
-  border-radius: 46% 0 46% 0;
+  border-radius: var(--r-photo);
+  border: 5px solid var(--c-sunflower);
+  background: var(--c-track);
 }
 .leaf-image img {
   width: 100%;

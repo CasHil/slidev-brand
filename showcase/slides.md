@@ -6,7 +6,7 @@ name: Casper Hildebrand
 date: 2026
 ---
 
-# Van zaadje tot <Marker>oogst</Marker>
+# Eén idee per <Marker>slide</Marker>
 
 Een voorbeeld van elke layout in mijn thema.
 
@@ -85,9 +85,9 @@ layout: image-right
 image: /placeholder.svg
 ---
 
-# Een foto staat in een blad
+# Een foto krijgt een gele rand
 
-Twee ronde hoeken en twee scherpe. Gebruik echte foto's van mensen, planten of plekken.
+Ronde hoeken en een zonnebloemgele rand, zoals op cashil.dev. Gebruik echte foto's van mensen of plekken.
 
 ---
 layout: image-left
@@ -95,7 +95,7 @@ image: /placeholder.svg
 dark: true
 ---
 
-# Op groen weegt een foto zwaarder
+# Op indigo weegt een foto zwaarder
 
 Zet `dark: true` voor het moment in je verhaal dat moet blijven hangen.
 
