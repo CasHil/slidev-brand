@@ -4,7 +4,7 @@ name: Casper
 description: >-
   Personal visual identity of Casper Hildebrand, matching cashil.dev. Indigo ink
   on a warm cream canvas, one sunflower accent, Bricolage Grotesque for claims
-  and Figtree for explanation, and rounded indigo panels for the slides that
+  and Figtree for explanation, and full-screen indigo for the slides that
   matter. Every slide is one claim plus its evidence. Tuned for 960x540 Slidev decks.
 colors:
   indigo: "#1F1D52"
@@ -29,7 +29,6 @@ typography:
 rounded:
   sm: 6px
   md: 14px
-  panel: 30px
   photo: 40px
   pill: 999px
 spacing:
@@ -38,7 +37,6 @@ spacing:
   margin-x: 56px
   margin-top: 48px
   margin-bottom: 44px
-  panel-inset: 14px
   gap: 40px
   title-max-width: 820px
   text-max-width: 680px
@@ -58,8 +56,8 @@ content:
   builds-per-15-slides: 4
 components:
   slide:           { backgroundColor: "{colors.canvas}", textColor: "{colors.indigo}", typography: "{typography.body}" }
-  slide-dark:      { backgroundColor: "{colors.canvas}", panelColor: "{colors.indigo}", panelInset: "{spacing.panel-inset}", panelRadius: "{rounded.panel}", textColor: "{colors.canvas}" }
-  slide-statement: { backgroundColor: "{colors.canvas}", panelColor: "{colors.indigo}", textColor: "{colors.canvas}", typography: "{typography.display}" }
+  slide-dark:      { backgroundColor: "{colors.indigo}", textColor: "{colors.canvas}" }
+  slide-statement: { backgroundColor: "{colors.indigo}", textColor: "{colors.canvas}", typography: "{typography.display}" }
   headline:        { typography: "{typography.headline}", width: "{spacing.title-max-width}" }
   marker:          { backgroundColor: "{colors.highlight}", textColor: "{colors.indigo}", textColorOnDark: "{colors.sunflower}", rounded: 0.14em }
   photo-frame:     { rounded: "{rounded.photo}", border: "5px solid {colors.sunflower}", placeholderColor: "{colors.track}" }
@@ -84,8 +82,8 @@ The look is the one on cashil.dev: calm, warm and direct, with one bright accent
 
 - **One claim per slide.** The headline is a full sentence that says what the audience should remember. Everything under it is evidence for that sentence: a picture, a number, a contrast, a short list.
 - **Nothing sits on a slide without a job.** No label above the headline, no footer, no card around text, no icon next to a point. If removing an element loses no information, it goes.
-- **Two surfaces.** Cream canvas for content. A rounded indigo panel on the canvas for the cover, dividers, statements and the end, like the hero on the site, so a dark slide always means "new part" or "this matters".
-- **One accent.** Sunflower yellow. On the canvas it is a highlighter behind one word; on the indigo panel the word itself turns sunflower. On most slides it is absent.
+- **Two surfaces.** Cream canvas for content. Full-screen indigo for the cover, dividers, statements and the end, so a dark slide always means "new part" or "this matters". No inset panel or rounded box around it: Casper wanted dark slides full screen (December 2026).
+- **One accent.** Sunflower yellow. On the canvas it is a highlighter behind one word; on indigo the word itself turns sunflower. On most slides it is absent.
 - **Two typefaces, two voices.** Bricolage Grotesque (800) for claims, Figtree (400) for explanation. No italics, no uppercase labels.
 - **Pictures that explain.** Diagrams and small animated visuals in the same palette carry the evidence when a number or a photo can't. Photos sit in a rounded frame with a sunflower border.
 - **Plain language.** Short sentences, active voice, "ik", "wij" and "jij" (or "I", "we" and "you").
@@ -125,14 +123,14 @@ These read as machine-made, or add nothing. They were removed from the brand; do
 
 ## Colors
 
-- **Indigo `#1F1D52`**: the ink. Text on canvas, the dark panel, numbers and ✓ on canvas.
-- **Indigo deep `#15133A`**: reserved for text on a sunflower fill on the panel.
+- **Indigo `#1F1D52`**: the ink. Text on canvas, the dark slides, numbers and ✓ on canvas.
+- **Indigo deep `#15133A`**: reserved for text on a sunflower fill on a dark slide.
 - **Slate `#5F5D84`**: secondary text on canvas: attributions, captions, the "not this" side of a contrast, labels in diagrams.
-- **Haze `#CFCBD0`**: secondary text on the indigo panel (the site's cream at 80%).
-- **Canvas `#FBF7EC`**: the light surface, and the text colour on the panel.
+- **Haze `#CFCBD0`**: secondary text on a dark slide (the site's cream at 80%).
+- **Canvas `#FBF7EC`**: the light surface, and the text colour on a dark slide.
 - **Track `#F3EDDD`**: quiet fills: empty cells, bars that haven't filled, panels inside a diagram, photo placeholder.
 - **Border `#E6DEC9`**: hairlines between rows and axis lines.
-- **Sunflower `#F2B705`**: the accent. The marker word on the panel, the bullet dot, the photo border, the one highlighted thing in a diagram. Always with indigo text on top. Never body text on canvas.
+- **Sunflower `#F2B705`**: the accent. The marker word on a dark slide, the bullet dot, the photo border, the one highlighted thing in a diagram. Always with indigo text on top. Never body text on canvas.
 - **Highlight `#F7D77A`**: the highlighter behind a marked word on canvas.
 
 Allowed text/background pairs: canvas on indigo, haze on indigo, sunflower on indigo, indigo on canvas, slate on canvas, indigo on track, indigo on sunflower, indigo on highlight.
@@ -163,7 +161,7 @@ Emphasis inside text: **bold**. Headline emphasis: the marker, at most one word 
 
 Implemented in `theme/components/` and `theme/styles/base.css`.
 
-- **`<Marker>`**: one word that carries the slide. On canvas a highlighter (`highlight`) behind it, on the panel the word turns sunflower. At most one per slide, on at most one slide in three.
+- **`<Marker>`**: one word that carries the slide. On canvas a highlighter (`highlight`) behind it, on a dark slide the word turns sunflower. At most one per slide, on at most one slide in three.
 - **`<LeafImage src="" />`**: photo in the rounded frame with a sunflower border (the name stays for older decks; the frame is no longer a leaf).
 - **`<Stat :value="250" label="leerlingen" />`**: one large number with a one-line label, left-aligned. `count` counts up on its click; `suffix="%"` for units.
 - **`<PullQuote by="Naam, rol">`**: quote typography with a plain attribution. Used by the `quote` layout.
@@ -179,20 +177,20 @@ Implemented in `theme/components/` and `theme/styles/base.css`.
 
 | Layout | Use | Recipe |
 | --- | --- | --- |
-| `cover` | Title slide | Indigo panel. Display title (optional `<Marker>`), one subtitle line, `name` and `date` as signature. Optional `image` in the photo frame. |
-| `default` | Claim + evidence | Canvas (`dark: true` for the panel). `# Headline sentence`, then the evidence. |
-| `divider` | New part | Indigo panel. Display title vertically centred, optional one line. No numbering. |
-| `statement` | One sentence that must land | Indigo panel (`light: true` for canvas). Display text, vertically centred. `build: words` or `build: lines`. |
+| `cover` | Title slide | Full-screen indigo. Display title (optional `<Marker>`), one subtitle line, `name` and `date` as signature. Optional `image` in the photo frame. |
+| `default` | Claim + evidence | Canvas (`dark: true` for full-screen indigo). `# Headline sentence`, then the evidence. |
+| `divider` | New part | Full-screen indigo. Display title vertically centred, optional one line. No numbering. |
+| `statement` | One sentence that must land | Full-screen indigo (`light: true` for canvas). Display text, vertically centred. `build: words` or `build: lines`. |
 | `quote` | Something someone said | Canvas. Quote of at most 20 words, `by: Naam, rol`. |
 | `image-right` / `image-left` | A claim with a photo | Framed photo next to headline and at most 2 sentences. |
 | `stats` | A number as evidence | Headline says what the number means; one `<Stat>` below, optionally next to a visual of the same number. Two in `.stats-row` only for a before/after. |
-| `end` | Closing | Indigo panel. The one sentence to remember, optional line (contact, link), `name` as signature. |
+| `end` | Closing | Full-screen indigo. The one sentence to remember, optional line (contact, link), `name` as signature. |
 
 ## Do's and Don'ts
 
 Do:
 - Write the headline as the sentence you want repeated after the talk.
-- Use the indigo panel for parts and statements, the canvas for evidence.
+- Use full-screen indigo for parts and statements, the canvas for evidence.
 - Split a slide the moment it carries a second idea.
 - Leave slides without a marker; it works because it is rare.
 - Put photos in the rounded frame.

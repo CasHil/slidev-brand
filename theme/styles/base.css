@@ -13,20 +13,12 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* Dark slides are an indigo panel with rounded corners on the cream canvas, like the hero on
-   cashil.dev. The panel is a pseudo-element behind the content, so layouts need no wrapper. */
+/* Dark slides are indigo from edge to edge. They used to be a rounded indigo panel inset on the
+   cream canvas; Casper wanted them full screen, with no box (December 2026), like cashil.dev
+   after it dropped its panels. */
 .slidev-layout.is-dark {
-  isolation: isolate;
-  background: var(--c-canvas);
-  color: var(--c-canvas);
-}
-.slidev-layout.is-dark::before {
-  content: '';
-  position: absolute;
-  inset: var(--s-panel-inset);
-  border-radius: var(--r-panel);
   background: var(--c-indigo);
-  z-index: -1;
+  color: var(--c-canvas);
 }
 
 /* ---------- Type ---------- */

@@ -40,7 +40,6 @@
   /* Radii */
   --r-sm: 6px;
   --r-md: 14px;
-  --r-panel: 30px;
   --r-photo: 40px;
   --r-pill: 999px;
   --r-leaf: var(--r-photo); /* old name */
@@ -49,7 +48,6 @@
   --s-margin-x: 56px;
   --s-margin-top: 48px;
   --s-margin-bottom: 44px;
-  --s-panel-inset: 14px;
   --s-gap: 40px;
   --s-title-max: 820px;
   --s-text-max: 680px;
