@@ -90,7 +90,7 @@ The look is the one on cashil.dev: calm, warm and direct, with one bright accent
 
 ## Slide rules
 
-These come from presentation practice, and the limits live in the `content:` tokens. Sources are listed at the end.
+These come from presentation practice, and the limits live in the `content:` tokens. Sources are listed at the end. Why these rules work, how they change for teaching, work and conference talks, and the full review checklist (notes, builds, handouts, accessibility) are in the [slide decks playbook](../../../playbooks/slide-decks.md).
 
 - **Slides come last.** Message, structure and script first. A slide that repeats the script word for word is a speaker note; move it to the notes.
 - **One idea per slide** (`ideas-per-slide`). A second idea gets a second slide. Slides are free.
@@ -221,6 +221,7 @@ When asked for a slide in this brand:
 4. Check: one idea? At most 30 words under the headline? Nothing below 18px? No label, box, footer or icon that could be removed without losing information? At most one marker, and not on every slide? A third empty?
 5. Run `scripts/lint-copy.sh slides.md` and fix every error.
 6. Screenshot the slide and look at it before calling it done.
+7. For a whole deck, also run the checklist in the [slide decks playbook](../../../playbooks/slide-decks.md#checklist-for-building-or-reviewing-a-slidev-deck).
 
 ## Sources
 
