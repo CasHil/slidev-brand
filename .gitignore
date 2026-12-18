@@ -1,0 +1,3 @@
+# Installed packages: `pnpm --dir theme install` (as the blog and talk decks do) puts them
+# inside this submodule, where git would report them as a change and block a deploy.
+node_modules/
